@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIGITAL HERMIT // SHADOW_NET v4.7.2</title>
+  <meta name="description" content="Digital Hermit - White Hat Operations Terminal">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">
+        <img src="hermit_logo.png" alt="Digital Hermit" class="boot-logo-img">
+      </div>
+      <div class="boot-text">
+        <div id="boot-lines"></div>
+        <div class="boot-progress">
+          <div class="boot-progress-bar" id="boot-progress-bar"></div>
+        </div>
+        <div class="boot-status" id="boot-status">INITIALIZING SHADOW_NET...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INTERFACE -->
+  <div id="main-interface" class="hidden">
+
+    <!-- SCANLINES OVERLAY -->
+    <div class="scanlines"></div>
+
+    <!-- GLITCH OVERLAY -->
+    <div class="glitch-overlay" id="glitch-overlay"></div>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="hermit-brand">
+          <img src="hermit_logo.png" alt="" class="brand-icon">
+          <span class="brand-name">DIGITAL<span class="accent">HERMIT</span></span>
+        </div>
+        <div class="system-tag">SHADOW_NET v4.7.2 // ENCRYPTED CHANNEL</div>
+      </div>
+      <div class="top-bar-right">
+        <div class="status-indicator online">
+          <span class="pulse-dot"></span>
+          <span class="label-text">SECURE CONNECTION</span>
+        </div>
+        <div class="clock" id="live-clock">00:00:00</div>
+        <div class="threat-level">
+          THREAT: <span class="threat-value critical">CRITICAL</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="dashboard-grid">
+
+      <!-- LEFT PANEL: TERMINAL -->
+      <section class="panel terminal-panel active-panel">
+        <div class="panel-header">
+          <span class="panel-dot red"></span>
+          <span class="panel-dot yellow"></span>
+          <span class="panel-dot green"></span>
+          <span class="panel-title">ROOT@SHADOW_NET:~#</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div id="terminal-output"></div>
+          <div class="terminal-input-line">
+            <span class="prompt">hermit@shadow:~$</span>
+            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help' for commands...">
+            <span class="cursor-blink">█</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT TOP: TARGET INFO -->
+      <section class="panel target-panel">
+        <div class="panel-header">
+          <span class="panel-icon">🎯</span>
+          <span class="panel-title">TARGET: BUTO_IJO SYNDICATE</span>
+          <span class="panel-badge danger">ACTIVE</span>
+        </div>
+        <div class="target-body">
+          <div class="target-profile">
+            <div class="target-avatar">
+              <div class="avatar-ring"></div>
+              <span class="avatar-icon">🐲</span>
+            </div>
+            <div class="target-info">
+              <h2 class="target-name glitch-text" data-text="THE GREEN GIANT">THE GREEN GIANT</h2>
+              <p class="target-alias">Alias: BUTO IJO</p>
+              <p class="target-role">Role: Kingpin - Illegal Loan Shark Syndicate</p>
+            </div>
+          </div>
+          <div class="target-stats">
+            <div class="stat-item">
+              <span class="stat-label">VICTIMS</span>
+              <span class="stat-value" id="victim-count">2,847</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">FRAUD AMOUNT</span>
+              <span class="stat-value" id="fraud-amount">Rp 127.3B</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">SHELL COMPANIES</span>
+              <span class="stat-value">14</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">DATA LEAKS</span>
+              <span class="stat-value">89,421</span>
+            </div>
+          </div>
+          <div class="associates-list">
+            <h3>KNOWN ASSOCIATES</h3>
+            <div class="associate">
+              <span class="assoc-icon">🦊</span>
+              <div>
+                <strong>SI KANCIL (The Sly Scout)</strong>
+                <p>Field Collector // Data Extortionist // GPS Tracker</p>
+              </div>
+              <span class="assoc-status tracked">TRACKED</span>
+            </div>
+            <div class="associate">
+              <span class="assoc-icon">⚖️</span>
+              <div>
+                <strong>THE CORRUPT LAWYER</strong>
+                <p>Legal Shield // Document Forger // Fraud Specialist</p>
+              </div>
+              <span class="assoc-status tracked">TRACKED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM LEFT: DIGITAL WEAPONS -->
+      <section class="panel weapons-panel">
+        <div class="panel-header">
+          <span class="panel-icon">⚔️</span>
+          <span class="panel-title">DIGITAL WEAPONS PAYLOAD</span>
+          <span class="panel-badge warning">4 READY</span>
+        </div>
+        <div class="weapons-grid">
+          <div class="weapon-card" id="weapon-1" onclick="deployWeapon(1)">
+            <div class="weapon-icon">💀</div>
+            <div class="weapon-info">
+              <h4>WEAPON_01: SOURCE DRAIN</h4>
+              <p>Server source code exposing illegal victim data harvesting operations</p>
+              <div class="weapon-meta">
+                <span class="file-size">247.3 MB</span>
+                <span class="file-type">ENCRYPTED SQL DUMP</span>
+              </div>
+            </div>
+            <div class="weapon-status ready">
+              <span>DEPLOY</span>
+            </div>
+          </div>
+          <div class="weapon-card" id="weapon-2" onclick="deployWeapon(2)">
+            <div class="weapon-icon">💰</div>
+            <div class="weapon-info">
+              <h4>WEAPON_02: MONEY TRAIL</h4>
+              <p>Complete money laundering ledger with offshore routing numbers</p>
+              <div class="weapon-meta">
+                <span class="file-size">89.1 MB</span>
+                <span class="file-type">FINANCIAL RECORDS</span>
+              </div>
+            </div>
+            <div class="weapon-status ready">
+              <span>DEPLOY</span>
+            </div>
+          </div>
+          <div class="weapon-card" id="weapon-3" onclick="deployWeapon(3)">
+            <div class="weapon-icon">📜</div>
+            <div class="weapon-info">
+              <h4>WEAPON_03: FAKE LICENSE</h4>
+              <p>Proof of forged OJK regulator licenses and fake legal documents</p>
+              <div class="weapon-meta">
+                <span class="file-size">34.7 MB</span>
+                <span class="file-type">DOCUMENT ARCHIVE</span>
+              </div>
+            </div>
+            <div class="weapon-status ready">
+              <span>DEPLOY</span>
+            </div>
+          </div>
+          <div class="weapon-card" id="weapon-4" onclick="deployWeapon(4)">
+            <div class="weapon-icon">🧊</div>
+            <div class="weapon-info">
+              <h4>WEAPON_04: ICE BREAKER</h4>
+              <p>Tracking payload to freeze all syndicate server operations instantly</p>
+              <div class="weapon-meta">
+                <span class="file-size">12.4 MB</span>
+                <span class="file-type">EXECUTABLE PAYLOAD</span>
+              </div>
+            </div>
+            <div class="weapon-status ready">
+              <span>DEPLOY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM RIGHT: NETWORK MAP & LIVE DATA -->
+      <section class="panel network-panel">
+        <div class="panel-header">
+          <span class="panel-icon">🌐</span>
+          <span class="panel-title">NETWORK INFILTRATION MAP</span>
+          <span class="panel-badge success">BREACHED</span>
+        </div>
+        <div class="network-body">
+          <canvas id="network-canvas"></canvas>
+          <div class="network-stats">
+            <div class="net-stat">
+              <span class="net-label">NODES COMPROMISED</span>
+              <span class="net-value" id="nodes-compromised">0</span>
+              <span class="net-total">/47</span>
+            </div>
+            <div class="net-stat">
+              <span class="net-label">DATA EXFILTRATED</span>
+              <span class="net-value" id="data-exfil">0</span>
+              <span class="net-unit">GB</span>
+            </div>
+            <div class="net-stat">
+              <span class="net-label">ENCRYPTION BROKEN</span>
+              <div class="encryption-bar">
+                <div class="encryption-fill" id="encryption-fill"></div>
+              </div>
+              <span class="net-percent" id="encryption-pct">0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM STATUS BAR -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span class="status-item">🔒 AES-256 ENCRYPTED</span>
+        <span class="status-item">🌍 VPN: 7 HOPS</span>
+        <span class="status-item">📡 TOR CIRCUIT: ACTIVE</span>
+      </div>
+      <div class="status-center">
+        <span class="status-mission" id="mission-status">MISSION: EXPOSE BUTO_IJO SYNDICATE</span>
+      </div>
+      <div class="status-right">
+        <span class="status-item" id="packets-sent">PKT OUT: 0</span>
+        <span class="status-item" id="packets-recv">PKT IN: 0</span>
+        <span class="status-item cpu-usage">CPU: <span id="cpu-val">0</span>%</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MOBILE TAB NAV -->
+  <nav class="mobile-tab-nav" id="mobile-tab-nav">
+    <button class="tab-btn active" id="tab-terminal" onclick="switchTab('terminal')">
+      <span class="tab-icon">💻</span>
+      <span class="tab-label">TERMINAL</span>
+    </button>
+    <button class="tab-btn" id="tab-target" onclick="switchTab('target')">
+      <span class="tab-icon">🎯</span>
+      <span class="tab-label">TARGET</span>
+    </button>
+    <button class="tab-btn" id="tab-weapons" onclick="switchTab('weapons')">
+      <span class="tab-icon">⚔️</span>
+      <span class="tab-label">WEAPONS</span>
+    </button>
+    <button class="tab-btn" id="tab-network" onclick="switchTab('network')">
+      <span class="tab-icon">🌐</span>
+      <span class="tab-label">NETWORK</span>
+    </button>
+  </nav>
+
+  <!-- DEPLOY MODAL -->
+  <div class="deploy-modal hidden" id="deploy-modal">
+    <div class="deploy-content">
+      <div class="deploy-header">
+        <span class="deploy-icon">⚠️</span>
+        <h2>PAYLOAD DEPLOYMENT CONFIRMATION</h2>
+      </div>
+      <div class="deploy-body" id="deploy-body">
+        <!-- Dynamic content -->
+      </div>
+      <div class="deploy-actions">
+        <button class="btn btn-cancel" onclick="closeModal()">ABORT</button>
+        <button class="btn btn-deploy" id="btn-confirm-deploy">CONFIRM DEPLOY</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO (subtle keyboard sounds) -->
+  <audio id="key-sound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
